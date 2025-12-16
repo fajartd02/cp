@@ -1,0 +1,14 @@
+Elementary Operation
+-> Operation that takes constant time.
+- arithmetic operations
+- comparsion primitive datatype (int, float, char)
+- input and output of primitive data types
+
+Note: 10^8 elementary operations = ~ 1 seconds of time.
+
+Time Complexity
+Approximate amount of operations an algorithm requires for the given input.
+
+- Big Notation (Worst/Atmost/upperbound) -> O(n)
+- Thetha Notation (average / middle) -> Θ(n)
+- Omega Notation (Best/Atleast/lowerbound) -> Ω(n)

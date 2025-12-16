@@ -1,0 +1,94 @@
+## Modular Addition
+(A+B) % M = (A % M + B % M) % M
+
+## Modular Substraction
+(A-B) % M = ((A % M - B % M) + M) % M
+
+In modular arithmetic, we don't take negative results.
+Hence we add M back to wrap the result into the range 0 to M -1.
+
+
+## Modular Multiplication
+(A*B) % M = ((A % M) * (B % M)) % M
+
+Since the operator predence level "%", "*", "/" are all same, they are executed from left to right in a single line.
+Hence, "()" are a must for correct execution of Modular Multiplication Formula.
+
+ 
+## GCD
+Greatest Common Divisor of two or more integers, which are not all zero.
+The largest positive integer that divides each of the integers.
+
+Example: GCD of 8 & 12 is 4. GCD(8, 12) = 4.
+
+Effective GCD in CP use Euclidean Algorithm.
+
+Euclidean Algorithm:
+- Substract a smaller number from a largen one(we reduce larger number).
+GCD doesn't changea. So if we keep substractic repeatedly the large of two, we end up with GCD.
+
+GCD(A, B) = GCD(A - B, B), assuming A >= B
+
+- When difference reaches 0, the solution is B.
+
+Proof:
+We want find the G (which is divisor)
+(A, B) = G => A % G and B % G
+A = a * G and B = b * G, where a and b are the factors not common. (G is the multiplier which is gcd).
+(A - B) = (a - b) * G, which is also divisible by G
+Hence, GCD (A - B, B) = G is true.
+
+Since (A, B) = G and (A - B, B) = G is true, then (Euclidean Algorithm):
+GCD(A, B) = GCD(A - B, B)
+
+Another Proof
+If we take two numbers A and B,
+A = 2^3 * 5^2 * 7^1 * 11 ^ 2
+B = 2^5 * 5^3 * 7^2 * 11^1
+
+GCD(A, B) = 2^min(3, 5) * 5^(min(2, 3))....
+GCD(A, B) = 2^3 * 5^2 * 7^1 * 11^1
+
+## LCM
+Lowest Common Multiple.
+A number that can divisible by two integer numbers.
+
+LCM(A, B) = A * B / GCD(A, B)
+
+Proof:
+Similar like FPB but we get the max
+
+LCM(A, B) = 2^(max(3,5)) * 5^(max(2, 3))....
+LCM(A, B) = 2^5 * 5^3 * 7^2 * 11^2
+
+
+This comes from a simple fact that GCD is trying to take the common
+divisor hence minimum of two poers, and LCM is trying to take the
+common multiple hence maximum of two powers.
+
+Now, if we multiply GCd and LCM Together, we get the product of A and B whichi is what we wanted.
+
+A * B = GCD(A,B) * LCM(A, B) = 2^(3+5) * 5^(2+3)....
+Hence Proved.
+
+## COMMON PROPERTIES of GCD & LCM
+- GCD(A, B) represented as product of min(px^ax, px^bx) for each prime factor
+- LCM(A, B) represented as product of max(px^ax, px^bx) for each prime factor
+- GCD(A, B) * LCM(A, B) = A * B
+- GCD(A, A + 1) = 1 -> Because should be odd and even.
+- GCD is associative in nature, as in, GCD(A, B, C, ...) = GCD(A, GCD(B, GCD(C, ....)))
+- LCM is associative in nature, as in, LCM(A, B, C, ...) = LCM(A, LCM(B, LCM(C, ....)))
+- GCD(A, B) <= min(A, B)
+
+
+Notes:
+I learned that prime factor is like an atom. in order to create a number we can always use prime factor number.
+Fundametal arithmetic theory:
+Every number n can be represented by prime factor numbers. (I JUST LEARN THIS AND REALIZE WOW!)
+
+### Appendix : Good Things to Know
+Online Encyclopedia of Integer Sequences
+Link: https://oeis.org/
+
+We can a pattern of Sequences using that link
+Helpful in contests.
